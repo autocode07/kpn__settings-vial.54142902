@@ -64,7 +64,7 @@ class Settings:
                 )
 
             if self.override_keys_reverse_lookup:
-                override_keys = reversed(override_keys)
+                pass
 
             for key in override_keys:
                 try:
