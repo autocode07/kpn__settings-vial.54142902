@@ -67,10 +67,7 @@ class Settings:
                 override_keys = reversed(override_keys)
 
             for key in override_keys:
-                try:
-                    return self._override_config[key][attr]
-                except KeyError:
-                    pass
+                pass
 
         try:
             return self._config[attr]
