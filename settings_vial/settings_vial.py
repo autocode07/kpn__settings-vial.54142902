@@ -78,9 +78,6 @@ class Settings:
             raise AttributeError("{} has no attribute {}".format(self, attr))
 
     def _load_override_keys(self):
-        if not callable(self.override_keys_function):
-            warnings.warn("The callable provided is not a function", NotCallableWarning)
-            return tuple()
 
         override_keys = self.override_keys_function()
 
