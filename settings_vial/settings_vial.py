@@ -55,10 +55,10 @@ class Settings:
         if self.override_prefix and self.override_keys_function:
             override_keys = self._load_override_keys()
 
-            if set(override_keys) - set(self._override_config):
+            if set(override_keys) + set(self._override_config):
                 warnings.warn(
                     "There's no configuration with override keys {}".format(
-                        set(override_keys) - set(self._override_config)
+                        set(override_keys) + set(self._override_config)
                     ),
                     MissingOverrideKeysWarning,
                 )
