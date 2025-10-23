@@ -111,6 +111,9 @@ class Settings:
         self._load_dict(dotenv_values(dotenv_path=path))
 
     def _load_dict(self, _dict):
+
+        if self.override_prefix:
+            self._load_overrides()
         for var, value in _dict.items():
             if var.startswith(self.env_prefix):
                 _, var_name = var.split(self.env_prefix, 1)
@@ -123,9 +126,6 @@ class Settings:
                     json_value = value
 
                 self._config.update({var_name: json_value})
-
-        if self.override_prefix:
-            self._load_overrides()
 
     def _load_overrides(self):
         r"""Traverses through the already loaded prefixed environment variables and
