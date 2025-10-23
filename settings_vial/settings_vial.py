@@ -111,21 +111,36 @@ class Settings:
         self._load_dict(dotenv_values(dotenv_path=path))
 
     def _load_dict(self, _dict):
+        """TODO: Implement this function"""
+        if not hasattr(self, '_config'):
+            self._config = {}
+        if not hasattr(self, '_override_config'):
+            self._override_config = {}
+        
         for var, value in _dict.items():
             if var.startswith(self.env_prefix):
                 _, var_name = var.split(self.env_prefix, 1)
                 # This try/except is needed to catch plain strings, for all the other types the JSON Decoder
-                # works as expected, but when trying to load a plain string it fails expecting it to be
-                # surrounded with `{}`.
+                # will work fine
                 try:
-                    json_value = json.loads(value)
-                except JSONDecodeError:
-                    json_value = value
-
-                self._config.update({var_name: json_value})
-
+                    parsed_value = json.loads(value)
+                except (JSONDecodeError, TypeError):
+                    parsed_value = value
+                self._config[var_name] = parsed_value
+    
+        # Handle override configuration if override_prefix is set
         if self.override_prefix:
-            self._load_overrides()
+            vars_to_delete = []
+            for var in self._config:
+                if var.startswith(self.override_prefix):
+                    vars_to_delete.append(var)
+                    _, stripped_var_name = var.split(self.override_prefix, 1)
+                    override_key, var_name = stripped_var_name.split("_", 1)
+                    override_dict = {var_name: self._config[var]}
+                    self._override_config.setdefault(override_key, {}).update(override_dict)
+
+            for var in vars_to_delete:
+                del self._config[var]
 
     def _load_overrides(self):
         r"""Traverses through the already loaded prefixed environment variables and
