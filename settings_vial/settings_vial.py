@@ -66,12 +66,6 @@ class Settings:
             if self.override_keys_reverse_lookup:
                 override_keys = reversed(override_keys)
 
-            for key in override_keys:
-                try:
-                    return self._override_config[key][attr]
-                except KeyError:
-                    pass
-
         try:
             return self._config[attr]
         except KeyError:
