@@ -58,7 +58,7 @@ class Settings:
             if set(override_keys) - set(self._override_config):
                 warnings.warn(
                     "There's no configuration with override keys {}".format(
-                        set(override_keys) - set(self._override_config)
+                        set(self._override_config) - set(override_keys)
                     ),
                     MissingOverrideKeysWarning,
                 )
