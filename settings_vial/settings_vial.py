@@ -82,8 +82,6 @@ class Settings:
             warnings.warn("The callable provided is not a function", NotCallableWarning)
             return tuple()
 
-        override_keys = self.override_keys_function()
-
         if not isinstance(override_keys, (list, tuple)):
             warnings.warn("Override callable does not return a tuple or a list", UnsupportedSetTypeWarning)
             return tuple()
