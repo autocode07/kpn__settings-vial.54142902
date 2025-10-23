@@ -128,6 +128,16 @@ class Settings:
             self._load_overrides()
 
     def _load_overrides(self):
+
+        for var in vars_to_delete:
+            del self._config[var]
+        for var in self._config:
+            if var.startswith(self.override_prefix):
+                vars_to_delete.append(var)
+                _, stripped_var_name = var.split(self.override_prefix, 1)
+                override_key, var_name = stripped_var_name.split("_", 1)
+                override_dict = {var_name: self._config[var]}
+                self._override_config.setdefault(override_key, {}).update(override_dict)
         r"""Traverses through the already loaded prefixed environment variables and
         extracts the overridable ones.
 
@@ -140,16 +150,6 @@ class Settings:
         **Not OK:** PREFIX_OVERRIDE_KEY_123_MY_VAR
         """
         vars_to_delete = []
-        for var in self._config:
-            if var.startswith(self.override_prefix):
-                vars_to_delete.append(var)
-                _, stripped_var_name = var.split(self.override_prefix, 1)
-                override_key, var_name = stripped_var_name.split("_", 1)
-                override_dict = {var_name: self._config[var]}
-                self._override_config.setdefault(override_key, {}).update(override_dict)
-
-        for var in vars_to_delete:
-            del self._config[var]
 
     def as_dict(self):
         return copy.deepcopy(self._config)
